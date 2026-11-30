@@ -1,13 +1,13 @@
 # Dependency & vulnerability report
 
-_Generated 2026-11-23T17:42:55Z by `scripts/dependency-report.sh`. Direct dependencies only;
+_Generated 2026-11-30T18:45:37Z by `scripts/dependency-report.sh`. Direct dependencies only;
 transitive trees are pinned in the respective lock files._
 
 ## Go backend (`backend/`)
 
 | Module | Pinned | Update available |
 | --- | --- | --- |
- |  github.com/golang-jwt/jwt/v5 | v5.3.1 | up to date |
+ |  github.com/golang-jwt/jwt/v5 | v5.3.1 | v5.4.0 |
  |  github.com/oschwald/geoip2-golang | v1.13.0 | up to date |
  |  github.com/stellar/go-stellar-sdk | v0.8.0 | v0.9.0 |
  |  modernc.org/sqlite | v1.61.0 | v1.63.0 |
