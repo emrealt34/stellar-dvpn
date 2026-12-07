@@ -1,6 +1,6 @@
 # Dependency & vulnerability report
 
-_Generated 2026-11-30T18:45:37Z by `scripts/dependency-report.sh`. Direct dependencies only;
+_Generated 2026-12-07T18:49:43Z by `scripts/dependency-report.sh`. Direct dependencies only;
 transitive trees are pinned in the respective lock files._
 
 ## Go backend (`backend/`)
@@ -10,7 +10,7 @@ transitive trees are pinned in the respective lock files._
  |  github.com/golang-jwt/jwt/v5 | v5.3.1 | v5.4.0 |
  |  github.com/oschwald/geoip2-golang | v1.13.0 | up to date |
  |  github.com/stellar/go-stellar-sdk | v0.8.0 | v0.9.0 |
- |  modernc.org/sqlite | v1.61.0 | v1.63.0 |
+ |  modernc.org/sqlite | v1.61.0 | v1.64.0 |
 
 Vulnerability scan:
 ```
@@ -37,7 +37,7 @@ Use '-show verbose' for more details.
 | Package | Pinned | Latest |
 | --- | --- | --- |
 | @astrojs/react | 7.1.1 | 7.1.9 |
-| astro | 7.4.2 | 7.4.13 |
+| astro | 7.4.2 | 7.4.14 |
 | react | 19.3.1 | up to date |
 | react-dom | 19.3.1 | up to date |
 
