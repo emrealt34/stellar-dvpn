@@ -1,6 +1,6 @@
 # Dependency & vulnerability report
 
-_Generated 2026-12-07T18:49:43Z by `scripts/dependency-report.sh`. Direct dependencies only;
+_Generated 2026-12-15T01:01:25Z by `scripts/dependency-report.sh`. Direct dependencies only;
 transitive trees are pinned in the respective lock files._
 
 ## Go backend (`backend/`)
@@ -14,9 +14,12 @@ transitive trees are pinned in the respective lock files._
 
 Vulnerability scan:
 ```
-=== Symbol Results ===
+      #7: cmd/dmesh/main.go:437:26: dmesh.nodes calls json.Unmarshal
+      #8: internal/tunnel/tunnel.go:300:68: tunnel.Dial calls json.Decoder.Decode, which calls json.Unmarshal
+      #9: internal/tunnel/tunnel.go:300:68: tunnel.Dial calls json.Decoder.Decode, which calls json.Unmarshal
+      #10: cmd/dmesh/main.go:437:26: dmesh.nodes calls json.Unmarshal
 
-Vulnerability #1: GO-2026-4316
+Vulnerability #5: GO-2026-4316
     Open redirect vulnerability in the RedirectSlashes middleware in
     github.com/go-chi/chi
   More info: https://pkg.go.dev/vuln/GO-2026-4316
@@ -26,9 +29,10 @@ Vulnerability #1: GO-2026-4316
     Example traces found:
       #1: internal/stellarx/client.go:17:2: stellarx.init calls operations.init, which eventually calls chi.init
 
-Your code is affected by 1 vulnerability from 1 module.
-This scan found no other vulnerabilities in packages you import or modules you
-require.
+Your code is affected by 5 vulnerabilities from 1 module and the Go standard library.
+This scan also found 2 vulnerabilities in packages you import and 0
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
 Use '-show verbose' for more details.
 ```
 
@@ -36,24 +40,26 @@ Use '-show verbose' for more details.
 
 | Package | Pinned | Latest |
 | --- | --- | --- |
-| @astrojs/react | 7.1.1 | 7.1.9 |
-| astro | 7.4.2 | 7.4.14 |
+| @astrojs/react | 7.1.1 | 7.1.10 |
+| astro | 7.4.2 | 7.5.1 |
 | react | 19.3.1 | up to date |
 | react-dom | 19.3.1 | up to date |
 
 Vulnerability scan (build toolchain advisories are noted separately; the deployed
 site is a static build that ships only the React runtime, not the dev server):
 ```
-# npm audit report
-
-astro  <=7.4.6
-Severity: moderate
-Astro: XSS via attribute injection in dynamic tag names - https://github.com/advisories/GHSA-mh32-jxcr-mh9f
-Astro: Image endpoint in @astrojs/node can read files from a case-variant sibling of the output directory on case-sensitive filesystems - https://github.com/advisories/GHSA-r3h5-4585-7x3w
+css-what: Serializing deeply nested selector ASTs exhausts the call stack - https://github.com/advisories/GHSA-9j36-46c5-8qff
 fix available via `npm audit fix`
-node_modules/astro
+node_modules/css-what
+  css-select  2.1.0 - 6.0.0
+  Depends on vulnerable versions of css-what
+  node_modules/css-select
+    svgo  >=2.0.0
+    Depends on vulnerable versions of css-select
+    Depends on vulnerable versions of css-what
+    node_modules/svgo
 
-1 moderate severity vulnerability
+4 moderate severity vulnerabilities
 
 To address all issues, run:
   npm audit fix
